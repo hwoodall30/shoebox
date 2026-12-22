@@ -92,3 +92,9 @@
 ::view-transition {
 	pointer-events: none;
 }
+
+@media (display-mode: standalone) {
+	html {
+		overscroll-behavior-y: none;
+	}
+}
