@@ -25,8 +25,8 @@
 			<AppSidebar.Trigger />Header
 			<ModeToggle class="ml-auto" />
 		</AppHeader>
-		<main class="grid grid-cols-[minmax(0,1fr)] p-4 md:p-8">
+		<div class="grid grid-cols-[minmax(0,1fr)] p-4 md:p-8">
 			{@render children()}
-		</main>
+		</div>
 	</AppSidebar.Inset>
 </AppSidebar.Provider>

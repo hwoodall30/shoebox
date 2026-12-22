@@ -4,9 +4,9 @@
 	let { class: className, children, ...restProps }: HTMLAttributes<HTMLElement> = $props();
 </script>
 
-<div
+<main
 	class={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr]', className)}
 	{...restProps}
 >
 	{@render children?.()}
-</div>
+</main>
