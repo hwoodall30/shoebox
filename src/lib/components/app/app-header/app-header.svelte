@@ -6,7 +6,10 @@
 </script>
 
 <header
-	class={cn('sticky top-0 flex h-16 items-center border-b bg-background px-4 md:px-8', className)}
+	class={cn(
+		'sticky top-0 flex h-16 items-center border-b bg-background/20 px-4 backdrop-blur-lg md:px-8',
+		className
+	)}
 	{...restProps}
 >
 	{@render children?.()}
