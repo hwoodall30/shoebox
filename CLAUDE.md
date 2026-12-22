@@ -28,7 +28,11 @@ Use a single-context layout. Before exploring the codebase, read `docs/agents/do
 
 Use `src/lib/remote-functions/*.remote.ts` for server queries and mutations. Remote functions and async components are enabled in `vite.config.ts`. Use `attempt` from `$lib/helpers/attempt` for operation results; follow [agent-docs/feature-pattern.md](agent-docs/feature-pattern.md).
 
-Authentication is not implemented. Before adding authentication, protecting routes, or accessing user-owned data, read [agent-docs/auth-pattern.md](agent-docs/auth-pattern.md).
+Authentication uses better-auth with Google sign-in. Before changing authentication, protecting routes, or accessing user-owned data, read [agent-docs/auth-pattern.md](agent-docs/auth-pattern.md).
+
+### Database
+
+Postgres through Drizzle. Tables live in `src/lib/server/db/schema.ts`; `auth-schema.ts` beside it is generated. After a schema change, run `bun run db:generate`, review the SQL in `drizzle/`, then run `bun run db:migrate`. Do not use `drizzle-kit push`.
 
 ### Component Structure
 

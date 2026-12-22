@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures.js';
 
 /** How far the document scrolls sideways after `target` gets one long unbroken, truncated line. */
 async function sidewaysOverflow(page: Page, target: string) {

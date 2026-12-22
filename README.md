@@ -1,6 +1,24 @@
 # SvelteKit starter
 
-A minimal home page with SvelteKit, Svelte, TypeScript, Tailwind CSS, neutral shadcn-svelte UI primitives, ESLint, Prettier, Vitest, and Playwright. Async components and remote functions are enabled; their usage conventions and examples live in `agent-docs/`. These settings remain in place during dependency refreshes and can be updated manually as the features evolve. Authentication, storage, and hosting are left to each project.
+A minimal home page with SvelteKit, Svelte, TypeScript, Tailwind CSS, neutral shadcn-svelte UI primitives, ESLint, Prettier, Vitest, and Playwright. Async components and remote functions are enabled; their usage conventions and examples live in `agent-docs/`. These settings remain in place during dependency refreshes and can be updated manually as the features evolve. Postgres is accessed through Drizzle, and better-auth provides Google sign-in. Hosting is not configured yet.
+
+## Local setup
+
+Requires Docker.
+
+1. Run `bun install`, then copy `.env.example` to `.env` and fill it in. The file explains each value.
+2. In Google Cloud Console, create a **Web application** OAuth client with the redirect URI `http://localhost:5173/api/auth/callback/google`, and put its ID and secret in `.env`.
+3. Start and migrate the database, then run the app:
+
+```sh
+bun run db:up
+bun run db:migrate
+bun run dev
+```
+
+Open the app at `http://localhost:5173`; sign-in does not work from another hostname or port.
+
+After editing `src/lib/server/db/schema.ts`, run `bun run db:generate`, review the SQL in `drizzle/`, and run `bun run db:migrate`. `bun run db:studio` opens a data browser.
 
 ## Create a project
 
@@ -46,6 +64,8 @@ bun install --frozen-lockfile
 bunx playwright install chromium
 bun run validate
 ```
+
+Validation needs the local database running (`bun run db:up`). Browser tests recreate a separate `shoebox_test` database and never touch development data.
 
 Validation runs type checking, formatting/lint checks, unit tests, and a browser smoke test against a production build. There are no unit tests initially; the home-page smoke test verifies the response, title, heading, and browser errors. Update it when you customize the page.
 

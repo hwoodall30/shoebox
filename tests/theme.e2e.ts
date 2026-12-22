@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 test('header theme toggle follows the system and persists a selection', async ({ page }) => {
 	await page.emulateMedia({ colorScheme: 'dark' });

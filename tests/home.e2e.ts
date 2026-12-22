@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 test('home page loads without browser errors', async ({ page }) => {
 	const errors: string[] = [];

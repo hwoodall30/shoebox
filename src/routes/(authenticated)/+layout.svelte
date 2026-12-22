@@ -5,11 +5,11 @@
 	import AppSidebar from './_components/app-sidebar.svelte';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { data, children }: LayoutProps = $props();
 </script>
 
 <Sidebar.Provider>
-	<AppSidebar />
+	<AppSidebar user={data.user} />
 	<Sidebar.Inset class="grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr]">
 		<AppHeader class="flex gap-5">
 			<Sidebar.Trigger />

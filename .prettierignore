@@ -11,3 +11,6 @@ bun.lockb
 # Vendored agent skills
 .agents/skills/
 .claude/skills/
+
+# Generated migrations
+/drizzle/

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures.js';
 
 const desktop = { width: 1100, height: 700 };
 const phone = { width: 390, height: 700 };

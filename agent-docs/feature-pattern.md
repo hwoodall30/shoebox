@@ -4,7 +4,7 @@
 
 This is the target structure for new features. Remote functions and async components are enabled in the SvelteKit plugin in `vite.config.ts`. The local result helper exists at `src/lib/helpers/attempt.ts`; the feature files below are illustrative and must be created as needed.
 
-Authentication is not implemented. Before changing auth, protecting a route, or accessing user-owned data, read [auth-pattern.md](auth-pattern.md). That document owns session handling and authorization; this document owns feature data flow and UI state.
+Authentication uses better-auth, and Postgres is accessed through Drizzle (`src/lib/server/db/`). Before changing auth, protecting a route, or accessing user-owned data, read [auth-pattern.md](auth-pattern.md). That document owns session handling and authorization; this document owns feature data flow and UI state.
 
 ## Feature layers
 
@@ -55,17 +55,15 @@ Forms retain SvelteKit's validation and submission contract. Apply `attempt` onl
 
 ### Guarded queries
 
-When implementing authenticated reads, create a reusable higher-order query-handler function, `guardQuery`, in `$lib/server/remote-guards.ts`. This helper is implemented with the auth setup.
+Wrap authenticated reads with `guardQuery` from `$lib/server/remote-guards.ts`.
 
-Keep SvelteKit's `query(schema, handler)` declaration in the `.remote.ts` file and wrap its handler with `guardQuery`. The wrapper resolves the authenticated user on every invocation using the server-only `requireUser()` contract from the auth pattern, then passes validated params and the verified user to the handler. Preserve inferred input and return types with generics. Resolve request identity inside the callback, never at module initialization.
+Keep SvelteKit's `query(schema, handler)` declaration in the `.remote.ts` file and wrap its handler with `guardQuery`. The wrapper resolves the user on every invocation with `requireAccess()`, then passes validated params and the verified user to the handler.
 
 ```ts
-// Illustrative declaration after the schema, guard, and service exist.
+// Illustrative declaration after the schema and service exist.
 export const getWidget = query(
 	GetWidgetSchema,
 	guardQuery(async (params, user) => {
-		await requireWidgetAccess(user.id, params.widgetId);
-
 		const result = await attempt<string, Widget>(() => readWidgetForUser(user.id, params.widgetId));
 
 		if (result.error !== null) {
@@ -77,7 +75,7 @@ export const getWidget = query(
 );
 ```
 
-Use the guard for every query requiring a signed-in user; deliberately public queries use a plain handler. The guard owns authentication, while the handler and service own resource-specific authorization and user-scoped access. Keep both checks outside `attempt`. The guard must let framework errors and redirects propagate and must preserve the handler's return value rather than wrapping the whole handler in `attempt`. Commands and forms still enforce authentication independently; a query guard does not protect mutations.
+Use the guard for every query behind a product feature; deliberately public queries use a plain handler. The guard owns authentication, while the handler and service own resource-specific authorization and user-scoped access. Keep both checks outside `attempt`. The guard must let framework errors and redirects propagate and must preserve the handler's return value rather than wrapping the whole handler in `attempt`. Commands and forms still enforce authentication independently; a query guard does not protect mutations.
 
 ## Route boundary and initial data
 
@@ -128,6 +126,6 @@ Use a class in a `*.svelte.ts` file for shared editable route state:
 
 Create context synchronously before the first `await`, then seed the store after successful loading. Child sections can read and bind to the shared store. Simple list pages can render query data directly without a store.
 
-Create each store per component tree, including during SSR; keep mutable user state out of module-level singleton instances. Create app-wide stores only for state actually shared across routes. Future auth UI receives a minimal user projection from the protected layout; server credentials and tokens stay on the server.
+Create each store per component tree, including during SSR; keep mutable user state out of module-level singleton instances. Create app-wide stores only for state actually shared across routes. Auth UI receives a minimal user projection from the protected layout; server credentials and tokens stay on the server.
 
 When route parameters change, ensure the query and editable state follow the new entity, using a keyed component or reactive data flow. Initialization alone must not leave the previous entity's data visible.
