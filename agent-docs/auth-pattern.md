@@ -2,7 +2,7 @@
 
 ## Status and relationship to features
 
-Authentication is not implemented. There is no auth provider, session verification hook, protected route group, login/logout flow, or session type in `App.Locals` yet. This document defines the integration boundaries for a future implementation; helper names below are proposed contracts, not existing imports.
+Authentication is not implemented. There is no auth provider, session verification hook, login/logout flow, or session type in `App.Locals` yet. The `src/routes/(authenticated)/` group and its layout exist, but nothing enforces access to them. This document defines the integration boundaries for a future implementation; helper names below are proposed contracts, not existing imports.
 
 Follow [feature-pattern.md](feature-pattern.md) for remote functions, page boundaries, and stores. This document owns session verification, page protection, and authorization. Choose the auth provider/library and session strategy when implementing auth, then update this document to match the actual files and types. JWTs, custom credential verification, token stores, and customer tokens are not established conventions in this repo.
 

@@ -4,7 +4,7 @@
 
 This is the target structure for new features. Remote functions and async components are enabled in the SvelteKit plugin in `vite.config.ts`. The local result helper exists at `src/lib/helpers/attempt.ts`; the feature files below are illustrative and must be created as needed.
 
-PocketBase authentication is implemented. Before changing auth, protecting a route, or accessing user-owned data, read [auth-pattern.md](auth-pattern.md). That document owns session handling and authorization; this document owns feature data flow and UI state.
+Authentication is not implemented. Before changing auth, protecting a route, or accessing user-owned data, read [auth-pattern.md](auth-pattern.md). That document owns session handling and authorization; this document owns feature data flow and UI state.
 
 ## Feature layers
 
@@ -40,7 +40,8 @@ For route components, use `_components/` at the deepest route directory containi
 
 - A page component and its page-specific supporting UI live beside `+page.svelte` in `_components/`.
 - Feature components shared by multiple routes live in their nearest common ancestor’s `_components/`. For example, the form shared by `budgets/new` and `budgets/[id]/edit` belongs in `budgets/_components/`.
-- `src/routes/_components/` holds root page/layout components and route-specific compositions shared across route branches. For example, the budget list used by `/` and `/budgets` belongs here.
+- `src/routes/(authenticated)/_components/` holds the logged-in layout's components, such as the app sidebar and its navigation, and the home page.
+- `src/routes/_components/` holds route-specific compositions shared across route branches. For example, the budget list used by a public page and an authenticated one belongs here.
 
 Use relative imports for colocated route components and the configured library alias for reusable app components. Keep local component folders and `index.ts` exports when moving them. Reassess placement when a component’s responsibility or route consumers change.
 

@@ -4,7 +4,7 @@ test('header theme toggle follows the system and persists a selection', async ({
 	await page.emulateMedia({ colorScheme: 'dark' });
 	await page.goto('/');
 	const root = page.locator('html');
-	const toggle = page.getByRole('banner').getByRole('button', { name: 'Toggle theme' });
+	const toggle = page.locator('header').getByRole('button', { name: 'Toggle theme' });
 
 	await expect(root).toHaveClass(/dark/);
 	await toggle.click();
